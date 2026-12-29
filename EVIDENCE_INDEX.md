@@ -36,11 +36,10 @@ python3 -B -m unittest discover -s tests -v
 
 工作台实测的 [v1.1.1](https://github.com/quantskills/skill-microcap-stampede/tree/v1.1.1) 对应 Git 提交 `19017c3dbdbcbf238a3950ee6e8c8e104a3a03ce`。工作台内部版本号 `4f3fabbe236d8799e83a63b80a5344d666ae7c2e` 由本地创作服务生成。主分支补充了示例与复核材料，更新了两份 README 和 SKILL.md 的发布声明。运行程序、测试、参数表单和冻结规则与实测版一致。
 
-公开目录只选取 15 份结果文件。完整 33 份结果及逐日账本在任务复现证据包中。公开材料和任务附件均不含授权行情快照、逐股输入或账户凭据。如需从行情重新计算，请在有 PandaData 权限的环境按[运行说明](README.md)执行，并先核对输入摘要。
+公开目录只选取 15 份结果文件。量枢院任务只附一个 ZIP。解压后，`skill-microcap-stampede/` 存放工作台实测版源码，`复现证据/` 存放全部 33 份工作台输出、逐日账本和核验程序。先看根目录的 `00-请先阅读.md`，安装时只需复制源码目录。公开材料和任务附件均不含授权行情快照、逐股输入或账户凭据。如需从行情重新计算，请在有 PandaData 权限的环境按[运行说明](README.md)执行，并先核对输入摘要。
 
-以下 SHA-256 仅适用于量枢院本地附件。GitHub 自动生成的源码压缩包具有不同的根目录和压缩元数据，应按解压后的文件核对。
+以下 SHA-256 对应量枢院单包附件。GitHub 自动生成的源码压缩包具有不同的根目录和压缩元数据，应按解压后的文件核对。
 
 ```text
-cd98db352b3d4a5c57211232f8d2282032b5ec0f183aa4994066cd2e3a01f6a8  skill-microcap-stampede.zip
-4c9e8ba04795a5d34ef36fb0b6a4bbb321ade61872c1a89d029428b9c5ec618f  TS20261207D2D556_复现证据.zip
+8fbb1c3a73b1ee667b3a4deeeff759c4a38bdbd5e52df276d71de9e74b073094  TS20261207D2D556_小微盘踩踏预警灯_v1.1.1.zip
 ```
