@@ -31,7 +31,7 @@ quantSkills:
   tags: [a-shares, microcap, liquidity, risk, etf, pandadata]
   requires: []
   platforms: [cursor, claude-code, codex, hermes, openclaw]
-  status: draft
+  status: active
   validation_level: runnable
   maintainer_type: community
   summary_zh: "收盘后给出小微盘踩踏风险灯、目标仓位和恢复条件，按次日开盘核算真实 ETF 历史切换中的减损、换手与误报成本。"
@@ -62,7 +62,7 @@ quantSkills:
 
 # 小微盘踩踏预警灯与大小盘防御切仓交易助手
 
-QuantSkills 社区草稿 · TS20261207D2D556 · 研究用途。仓库名与链接为拟用上游标识。本项目不构成投资建议，未获平台认证，不接券商。
+QuantSkills 社区项目 · TS20261207D2D556 · 研究用途。本项目不构成投资建议，未获平台认证，不接券商。
 
 数据来源为 PandaData 国内 SDK。冻结参数采用下一交易日开盘换仓、买卖各计 10 bp 的假设。成交限制按 ETF 原价判断，无法反映微盘个股排队或组合容量。
 

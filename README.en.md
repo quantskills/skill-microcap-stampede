@@ -1,6 +1,12 @@
 # China small-cap stress monitor and defensive ETF rotation
 
-[中文](README.md) · QuantSkills community draft · TS20261207D2D556 · GPL-3.0-only.
+[中文](README.md) · QuantSkills community project · TS20261207D2D556 · GPL-3.0-only.
+
+[Daily example](examples/daily/report.md) · [Historical results](examples/sample_out/report.md) · [Evidence and checks](EVIDENCE_INDEX.md) · [Tested source](https://github.com/quantskills/skill-microcap-stampede/tree/v1.1.1)
+
+During the January–February 2024 stress window the simulated rotation lost 2.23% versus 22.55% for the small-cap ETF. The rotation lagged the subsequent rebound by 8.34 percentage points. Across 724 sessions through 28 December 2026, it returned 11.11% after costs versus 11.97% for holding the small-cap ETF. The results do not establish a long-term return advantage.
+
+Use the v1.1.1 tag to reproduce the exact 24 files loaded in the local QuantStudio runs. The main branch adds public examples, documentation and publication metadata. It excludes licensed inputs, credentials and private snapshots.
 
 Open the full Skill folder in QuantStudio through local Skill authoring. Select **daily** for the next-session plan or **verify** for the fixed historical comparison. Install the dependencies in a Python 3.11 or 3.12 environment. Supply PandaData credentials through the environment or a private configuration file. Never paste them into the form.
 

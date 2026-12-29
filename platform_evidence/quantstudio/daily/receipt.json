@@ -1,0 +1,258 @@
+{
+  "scope": "Local QuantStudio web host, exact-version Skill session, QSH form renderer and native bash tool via IPC. No LLM, user-interface click, remote certification, trading or submission.",
+  "runtime": {
+    "application": "@quantskills/dsh-plugin",
+    "version": "0.1.36",
+    "node": "v22.22.1",
+    "dsh": "0.1.2-alpha.2",
+    "source_commit": "51ead510d526644a2ee2d686f765a7d60b94b10b",
+    "hashes": {
+      "lib/index.js": "f761c91419d0a89422a0004ef1a92929dd4d2d5e5c16758654d8b0467d1998c6",
+      "cordis.patch.yml": "b3fb931eba0f4f1165405fdf7ceb6abd005ebbf46a1134dc77a36a995738035d",
+      "packages/quantskills-host/lib/index.js": "18adbad66f574b78cfb2d2d968ba3f495cbaf6fe553998c7434722e04535d018",
+      "packages/quantskills-session/lib/index.js": "7f2b329bb8ac0c489c9ea43f895a5568fc2ccfecf697bdf1ba2a9d0562b91f3a",
+      "packages/ui-quantskills/lib/client.js": "6b0fddb0283850fc6aa622c042bf27fb5b5bc1e871945f36800ad0bff08f760e",
+      "host-bridge.mjs": "fb2846cc1920c3668bfb11c9a84b73a45e982ee61f75068357207db8d69518fa",
+      "verify-studio.mjs": "7112e9e5b675825fffe29f0044d2e40c0544c34eb2868e0503424eca343d3272"
+    }
+  },
+  "web": {
+    "status": 200,
+    "loopback": true,
+    "html": true,
+    "sha256": "34eb6db294c46cd441b52e905e79624d11fa252f0b1f641631d580f2b735c405",
+    "results": [
+      {
+        "file": "meta.json",
+        "httpStatus": 200,
+        "sha256": "c87628da4f918a9b8fe96f05ff6d5a9bb955707d4d0c9e7bc7a3f0f40fcdad14"
+      },
+      {
+        "file": "report.html",
+        "httpStatus": 200,
+        "sha256": "4b467df29e9bba90934005ccaad0ed414e3db573f68f2dd3bbdd83901d8f1468"
+      },
+      {
+        "file": "report.json",
+        "httpStatus": 200,
+        "sha256": "6456f98b8e311feeaf859f05610422be38515b13df53c9e68e248dcc64d61050"
+      },
+      {
+        "file": "report.md",
+        "httpStatus": 200,
+        "sha256": "e880a5e703426a34fbba1489def684cd62c382ce8059fbab76a06aa20013d896"
+      },
+      {
+        "file": "signals.csv",
+        "httpStatus": 200,
+        "sha256": "af6a800010cc66389262f004c30ce286a45880acd810f3114428069499fc4347"
+      },
+      {
+        "file": "sources.json",
+        "httpStatus": 200,
+        "sha256": "fb854ad8c92aeb4111588f03639b9fa6b695be4c66981515107c031fe222d151"
+      },
+      {
+        "file": "trades.csv",
+        "httpStatus": 200,
+        "sha256": "b425325f6438aefb7686f7dc07dca92ec7f5aad1710b651e150256e8a159055f"
+      }
+    ]
+  },
+  "ok": true,
+  "started_at": "2026-12-28T18:15:49.007Z",
+  "finished_at": "2026-12-28T18:16:12.481Z",
+  "installed": {
+    "versionId": "skill-microcap-stampede@4f3fabbe236d8799e83a63b80a5344d666ae7c2e",
+    "assetId": "skill-microcap-stampede",
+    "kind": "skill",
+    "repository": "local-authoring:skill-microcap-stampede",
+    "commit": "4f3fabbe236d8799e83a63b80a5344d666ae7c2e",
+    "declaration": "SKILL.md",
+    "treeDigest": "sha256:05428fee21c015c4b3f5cd3264705e92ac63f0318350cc3c4344b798331961cf",
+    "fileCount": 24,
+    "totalBytes": 199972,
+    "installedAt": 1798481749352,
+    "exposure": "skill-registry",
+    "origin": "local-authoring"
+  },
+  "session": {
+    "sessionId": "ad1158f6-58e1-4b1f-a052-d361e5ff1d48",
+    "binding": {
+      "assetId": "skill-microcap-stampede",
+      "versionId": "skill-microcap-stampede@4f3fabbe236d8799e83a63b80a5344d666ae7c2e",
+      "commit": "4f3fabbe236d8799e83a63b80a5344d666ae7c2e",
+      "treeDigest": "sha256:05428fee21c015c4b3f5cd3264705e92ac63f0318350cc3c4344b798331961cf"
+    },
+    "agentPreset": "standard"
+  },
+  "bindingEvents": [
+    {
+      "type": "quantskills/session-bound",
+      "seq": 3,
+      "time": 1798481749478,
+      "data": {
+        "assetId": "skill-microcap-stampede",
+        "versionId": "skill-microcap-stampede@4f3fabbe236d8799e83a63b80a5344d666ae7c2e",
+        "commit": "4f3fabbe236d8799e83a63b80a5344d666ae7c2e",
+        "treeDigest": "sha256:05428fee21c015c4b3f5cd3264705e92ac63f0318350cc3c4344b798331961cf"
+      }
+    }
+  ],
+  "prompt": {
+    "values": {
+      "mode": "daily",
+      "as_of": "2026-12-28",
+      "python": "<PYTHON>",
+      "cache": "<CACHE>",
+      "out": "<OUT>"
+    },
+    "rendered": "请运行小微盘踩踏预警灯。使用已安装 Skill 资源目录中 scripts/run.py，解释器 <PYTHON>，参数 --mode daily --cache <CACHE> --out <OUT>。加入 --as-of 2026-12-28。实际小盘百分数为【】，有值时加入 --current-small，数字 0 也要传，空白才省略。将目录解析到会话工作区，各值按单个参数安全传入。阅读本次实际输出目录的 report.md 和 report.json，在结果工作台展示 report.html。先说数据日、灯号、目标、行动、恢复条件和缺数，再区分风格风险和前日最小 400 只的单日压力。验证时查首跌前灯号、减损和反弹成本，复盘候选只作研究。不下单。",
+    "status": "ready",
+    "versionId": "skill-microcap-stampede@4f3fabbe236d8799e83a63b80a5344d666ae7c2e"
+  },
+  "script_hash": "a1bb913da8d22a4f7c907fcee24c6d57b1f4015bb23e4047a0f54a7b60229d6f",
+  "execution": {
+    "callId": "98d24201-30a1-4d1c-bd34-9ddd74bc6d0e",
+    "tool": "bash",
+    "argv": [
+      "<PYTHON>",
+      "<DSH_HOME>/quantskills/authored/skill-microcap-stampede/4f3fabbe236d8799e83a63b80a5344d666ae7c2e/source/scripts/run.py",
+      "--mode",
+      "daily",
+      "--as-of",
+      "2026-12-28",
+      "--cache",
+      "<CACHE>",
+      "--out",
+      "<OUT>"
+    ],
+    "dispatched_at": "2026-12-28T18:15:49.497Z",
+    "finished_at": "2026-12-28T18:16:12.481Z",
+    "observations": [
+      {
+        "phase": "tools/pre-execute",
+        "at": "2026-12-28T18:15:49.498Z",
+        "callId": "98d24201-30a1-4d1c-bd34-9ddd74bc6d0e",
+        "sessionId": "ad1158f6-58e1-4b1f-a052-d361e5ff1d48",
+        "tool": "bash"
+      },
+      {
+        "phase": "tools/post-execute",
+        "at": "2026-12-28T18:16:12.480Z",
+        "callId": "98d24201-30a1-4d1c-bd34-9ddd74bc6d0e",
+        "sessionId": "ad1158f6-58e1-4b1f-a052-d361e5ff1d48",
+        "tool": "bash",
+        "isError": false
+      }
+    ],
+    "isError": false,
+    "kind": "foreground",
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "aborted": false,
+    "timeoutMs": 1000000,
+    "sandbox": {
+      "mode": "workspace-write",
+      "denied": false,
+      "enforcement": "full"
+    },
+    "stdout": {
+      "bytes": 759,
+      "sha256": "8000a35c66021eda301bf07333319c8743bc2b42b9fc582f2695bd21e52cf62e",
+      "truncated": false
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    }
+  },
+  "previews": [
+    {
+      "path": "dailyE/meta.json",
+      "status": "ready",
+      "kind": "text",
+      "bytes": 2240
+    },
+    {
+      "path": "dailyE/report.html",
+      "status": "ready",
+      "kind": "text",
+      "bytes": 22386
+    },
+    {
+      "path": "dailyE/report.json",
+      "status": "ready",
+      "kind": "text",
+      "bytes": 2699
+    },
+    {
+      "path": "dailyE/report.md",
+      "status": "ready",
+      "kind": "text",
+      "bytes": 3431
+    },
+    {
+      "path": "dailyE/signals.csv",
+      "status": "ready",
+      "kind": "text",
+      "bytes": 233652
+    },
+    {
+      "path": "dailyE/sources.json",
+      "status": "ready",
+      "kind": "text",
+      "bytes": 47330
+    },
+    {
+      "path": "dailyE/trades.csv",
+      "status": "ready",
+      "kind": "text",
+      "bytes": 22193
+    }
+  ],
+  "stored": {
+    "provider": "sessionPersistence.readRaw",
+    "rows": 5,
+    "sha256": "e1cdbd857ab42482faa5540f3b228ba163631796ca223eb671ecfc4ed33b1f71",
+    "bytes": 825,
+    "excerpt_sha256": "7fa0397954906a1bebbac354a347137d3677f675c0171c05c00111cda827655a"
+  },
+  "source_sha256": {
+    ".gitignore": "ea99be37d38f9444db03ab2753abdad8f7288755d96ea9bea3008e51bb81cf4c",
+    "LICENSE": "e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052",
+    "README.en.md": "8ca6cdc814ea2ab00f0c5768929be0b7238d7940340cb09235d0e5f5a9d1f66f",
+    "README.md": "3f45fbf9eec42f82fa7ae6f3f3c22aa77f1f3b12c482e52d8d53a602bfcf2085",
+    "SKILL.md": "fafd669103f95586cfddc08cf7b47d2c142d683706d465dbf039a800a74c10e3",
+    "agents/cursor-rule.mdc": "1f4aee4cdad21dd7cf55755f58dc43fdb457a156f8c885181d33763bbf20ee5e",
+    "agents/openai.yaml": "a59a1771488a3de327d765e37ab183bba2b4389f5a70b90fb758c53bfae931c1",
+    "agents/portable-loader.md": "40a33d8003de838d39baa6f6ea50e037f28b4858e0004e63aeaeda398f62c8c4",
+    "references/freeze.md": "114389eb0005cb5f18d812e5518022168beda9f860a89600b23db88094a97671",
+    "references/revision.md": "2dd3a519afd35f1a25a43c23992f93d846dde4383dc65c3150556cf63374982a",
+    "references/source_boundary.md": "164be2a4c9cc1804b9b637de88e951b417198e2e0125161b9392491f17d8d0b3",
+    "requirements.txt": "0e19c5b9a5dcba89e043fbc6065e6fb787a1f0bd7cfaf401ad9ef8f121008233",
+    "scripts/analysis_cn.py": "25a016014893081cd328029f2fca7d09e8c96270974bd85f4f30ef4c81f46acc",
+    "scripts/check.py": "4be516ffcfece6a845f673244c2c7811faf0cb5821f2e9e6230f41e2c4839044",
+    "scripts/data_cn.py": "2a0f3b2f2adc874b79583fa49f5eadfa147dadd1acc8afb4a5068685b1a4136a",
+    "scripts/ledger.py": "b626c2c7621cd79b2c37a7f753bfca0b0f2b7e9cc910b654b21312f7ab9aeea9",
+    "scripts/lights.py": "189a2002f174e825fe02a32cd58f66e545792cb25e7c90258e2850821df0ef51",
+    "scripts/microcap.py": "d7be1843b1f65d80dc7aed1094563cb0a9db7880848c21161a0c912ba093361e",
+    "scripts/reporting.py": "801c8f7953b16c1ce1df52ba8a0cdd9a90b235c8fec30bb35f7a5ed8087973fe",
+    "scripts/review.py": "8f3556474b238b7a32d59c8a5b8e59ca62232d386ae8894f14ef5782d5a03445",
+    "scripts/run.py": "a1bb913da8d22a4f7c907fcee24c6d57b1f4015bb23e4047a0f54a7b60229d6f",
+    "tests/test_ledger.py": "df935ce7d126c98f1bc7cde0817b7aaa50f49eaad9d88a9ce39164cce12eeec2",
+    "tests/test_lights.py": "b1bd672a55c5ba2fdc508fcf885de6b60522907025a11632bd97804df5737142",
+    "tests/test_review.py": "6b646825706d79e10ee88634499ae4cec7d4490dab303d8cd46671fe92de4432"
+  },
+  "output_sha256": {
+    "meta.json": "c87628da4f918a9b8fe96f05ff6d5a9bb955707d4d0c9e7bc7a3f0f40fcdad14",
+    "report.html": "4b467df29e9bba90934005ccaad0ed414e3db573f68f2dd3bbdd83901d8f1468",
+    "report.json": "6456f98b8e311feeaf859f05610422be38515b13df53c9e68e248dcc64d61050",
+    "report.md": "e880a5e703426a34fbba1489def684cd62c382ce8059fbab76a06aa20013d896",
+    "signals.csv": "af6a800010cc66389262f004c30ce286a45880acd810f3114428069499fc4347",
+    "sources.json": "fb854ad8c92aeb4111588f03639b9fa6b695be4c66981515107c031fe222d151",
+    "trades.csv": "b425325f6438aefb7686f7dc07dca92ec7f5aad1710b651e150256e8a159055f"
+  }
+}

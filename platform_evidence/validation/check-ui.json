@@ -1,0 +1,35 @@
+[
+  {
+    "mode": "verify",
+    "as_of": "20261228",
+    "sections": 4,
+    "charts": 2,
+    "tables": 12,
+    "summaries": 9,
+    "all_anchors_resolve": true,
+    "external_assets": false,
+    "headline_matches_json": true
+  },
+  {
+    "mode": "daily",
+    "as_of": "20261228",
+    "sections": 3,
+    "charts": 0,
+    "tables": 1,
+    "summaries": 2,
+    "all_anchors_resolve": true,
+    "external_assets": false,
+    "headline_matches_json": true
+  },
+  {
+    "mode": "daily",
+    "as_of": "20240110",
+    "sections": 3,
+    "charts": 0,
+    "tables": 1,
+    "summaries": 2,
+    "all_anchors_resolve": true,
+    "external_assets": false,
+    "headline_matches_json": true
+  }
+]

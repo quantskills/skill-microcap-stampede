@@ -1,0 +1,2 @@
+{"type":"session","version":0,"id":"ad1158f6-58e1-4b1f-a052-d361e5ff1d48","createdAt":1798481749382,"cwd":"<WORKSPACE>","delegationDepth":0,"agentPreset":"standard"}
+{"type":"quantskills/session-bound","seq":3,"time":1798481749478,"data":{"assetId":"skill-microcap-stampede","versionId":"skill-microcap-stampede@4f3fabbe236d8799e83a63b80a5344d666ae7c2e","commit":"4f3fabbe236d8799e83a63b80a5344d666ae7c2e","treeDigest":"sha256:05428fee21c015c4b3f5cd3264705e92ac63f0318350cc3c4344b798331961cf"}}

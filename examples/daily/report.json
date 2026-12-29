@@ -1,0 +1,104 @@
+{
+  "mode": "daily",
+  "today": {
+    "as_of": "20261228",
+    "next_session": "20261229",
+    "lag_date": "20261225",
+    "light": "红",
+    "score": 75.0,
+    "available": 100,
+    "trigger": "温度达到 60 分",
+    "drivers": "20 日回撤+25、5 日大小盘收益差+25、SIZE 三日收益+15、融资余额五日变化+10",
+    "missing": "无",
+    "recovery": "须连续 2 个有效日不再触发红黄才回到各半，随后按黄灯规则恢复。",
+    "clear_days": 0,
+    "basis": "模型账户",
+    "held_small": 0.5003791223290248,
+    "previous_target": 0.5,
+    "target_small": 0.0,
+    "target_large": 1.0,
+    "delta_small": -0.5003791223290248,
+    "capital": null,
+    "action": "减持 563300.SH，转入 510300.SH，约占策略资金 50.04%",
+    "paused": false,
+    "breakdown": {
+      "draw": {
+        "label": "20 日回撤",
+        "points": 25,
+        "max": 25
+      },
+      "spread": {
+        "label": "5 日大小盘收益差",
+        "points": 25,
+        "max": 25
+      },
+      "crowd": {
+        "label": "成交额集中度抬升",
+        "points": 0,
+        "max": 15
+      },
+      "size": {
+        "label": "SIZE 三日收益",
+        "points": 15,
+        "max": 15
+      },
+      "credit": {
+        "label": "融资余额五日变化",
+        "points": 10,
+        "max": 10
+      },
+      "value": {
+        "label": "相对市净率",
+        "points": 0,
+        "max": 10
+      }
+    },
+    "readings": {
+      "loss20": 0.07198334533787942,
+      "rel5": -0.048730792939888246,
+      "ret1": -0.004985292942217279,
+      "rel1": -0.004246472397538392,
+      "n_stock": 5215.0,
+      "n_top": 261.0,
+      "concentration": 0.40945271235104,
+      "concentration_change": -0.029737159721632267,
+      "size3": 0.006992000000000002,
+      "size_rank": 0.9122807017543859,
+      "n_margin_lag": 3542.0,
+      "margin5": -0.01674796275518242,
+      "pb_ratio": 1.4565671955088377,
+      "pb_rank": 0.08620689655172414
+    }
+  },
+  "coverage": {
+    "first": "20240102",
+    "last": "20261228",
+    "days": 724,
+    "lights": {
+      "红": 205,
+      "黄": 191,
+      "绿": 328,
+      "灰": 0
+    },
+    "usable_days": {
+      "price": 724,
+      "crowd": 724,
+      "credit": 724,
+      "size": 720,
+      "value": 500
+    },
+    "min_stocks": 5053.0,
+    "min_margin": 3308.0
+  },
+  "context": {
+    "micro_mean": -0.0121848034990089,
+    "micro_tail": 0.0681818181818182,
+    "count": 396.0,
+    "missing": 4.0,
+    "small5": -0.07067400520781952,
+    "big5": -0.021943212267931278,
+    "recovery_watch": false,
+    "sudden": false,
+    "note": "两只指数近五日均下跌。换向大盘后仍有市场下行风险。"
+  }
+}

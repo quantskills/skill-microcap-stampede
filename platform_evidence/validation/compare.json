@@ -1,0 +1,1 @@
+{"consistent": true, "unchanged_original_csvs": 9, "matched_outputs": 3, "source_tree": "sha256:05428fee21c015c4b3f5cd3264705e92ac63f0318350cc3c4344b798331961cf", "days": 724, "daily_and_verify_equal": true, "short_run_prefix_equal": true, "fee_rows": 724, "unchanged_with_ui_refresh": 24, "measured_micro_days": 718, "ten_day_windows": 715, "red_false": 11}

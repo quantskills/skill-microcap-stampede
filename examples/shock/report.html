@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="data:,"><title>小微盘踩踏预警灯 · 2024-01-10</title><style>
+:root{--ink:#122b3a;--secondary:#4a6070;--muted:#5e7382;--line:#dfe7eb;--teal:#087568;--paper:#fff;
+--number:"Avenir Next","DIN Alternate","Helvetica Neue","PingFang SC",sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:16px}body{margin:0;background:#f1f5f7;color:var(--ink);
+font:15px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:24px 26px 44px}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #5db3be;outline-offset:3px}
+h1,h2,h3,p,figure,ul{margin:0}h1{font-size:26px;letter-spacing:.015em;line-height:1.35;font-weight:650}
+h2{font-size:18px;line-height:1.4;font-weight:650}p{color:var(--secondary);margin-top:10px;overflow-wrap:anywhere}
+small,.caption{font-size:13px;color:var(--muted)}.row,.mast,.brand,.section-head,.status,.ruler,.trow,.facts,.track,.navlinks{display:flex;align-items:center}
+.mast,.row,.section-head,.ruler{justify-content:space-between;gap:10px}.brand{gap:12px}
+.mark{flex-shrink:0;background:#0b756c;border-radius:11px;width:43px;height:43px;padding:7px}
+.eyebrow{font:650 11px/1.5 var(--number);color:var(--teal);letter-spacing:.14em}
+.meta{text-align:right;color:var(--muted);font-size:12px}.meta time{font:600 16px var(--number);color:var(--ink);margin-right:5px}
+nav{display:flex;gap:24px;align-items:center;padding:14px 0 13px;font-size:13px;flex-wrap:wrap}
+nav a{color:#44606f}nav a:first-child{font-weight:650;color:var(--teal)}nav span{color:#697c88;margin-left:auto}
+.hero{background:#102c3e;border-radius:16px;overflow:hidden;color:white}
+.hero-main{display:grid;grid-template-columns:28% 1fr;align-items:center;padding:26px 0}
+.gauge{text-align:center;padding:0 20px;display:grid;justify-items:center;gap:5px}
+.status{color:var(--light);font-size:17px;gap:8px;font-weight:650}
+.lamp{width:10px;height:10px;border-radius:50%;display:inline-block;background:currentColor}
+.status .lamp{box-shadow:0 0 0 4px #ffffff13}.meter{width:min(226px,100%);display:block}
+.meter text{fill:white;font:650 44px var(--number)}.meter .unit{fill:#bad0db;font:500 13px var(--number)}
+.gauge .why{font-size:13px;color:#c5d8e1}.allocation{min-width:0;padding:0 34px;border-left:1px solid #ffffff2b}
+.hero .label{font-size:13px;color:#b6ceda}.hero .label time{font-family:var(--number);font-weight:600;color:#d7e8ed}
+.intent{font-size:23px;font-weight:650;line-height:1.35;margin:6px 0 12px;letter-spacing:.01em}
+.leg{display:grid;align-items:center;grid-template-columns:minmax(155px,1fr) 18% 9% 18%;gap:5px;font-size:14px}
+.leg+.leg{border-top:1px solid #ffffff21;padding:8px 0}.leg .num,.leg .dest,.leg.head{font-family:var(--number);text-align:right}
+.leg.head{font-size:12px;padding-bottom:5px;color:#afc8d5}.leg.head span:first-child{text-align:left}
+.leg .num{color:#d4e2e9;font-size:16px}.leg .dest{font-weight:650;font-size:20px}.arrow{text-align:center;color:#91b6c3;font-size:18px}
+.code{color:#a8c1ce;font:500 12px var(--number);margin-left:9px}
+.order{font-size:14px;color:#cce0e8;margin-top:6px}.order b{color:white}
+.recovery{display:flex;align-items:baseline;gap:15px;border-top:1px solid #ffffff14;padding:13px 26px;background:#19394a;color:#e3edf1;font-size:14px}
+.recovery b{white-space:nowrap;color:#94e2d3}
+section,.sheet,details{margin-top:16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);padding:21px 24px;min-width:0}
+.pair{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:16px}
+.section-head{margin-bottom:13px;flex-wrap:wrap}.section-head h2{display:flex;align-items:center;gap:9px}
+.section-head h2:before{content:"";display:inline-block;background:#0e8576;width:4px;height:17px;border-radius:2px}
+.measure{display:grid;grid-template-columns:minmax(120px,1.18fr) minmax(96px,1fr) 104px;align-items:center;gap:10px;min-height:44px;padding:6px 0;border-top:1px solid #e8eef1;font-size:14px}
+.measure small{display:block;font:500 12px/1.5 var(--number)}.measure .val{text-align:right;line-height:1.5}
+.measure .val small{font-size:12px;color:#637685}.measure .points{display:grid;grid-template-columns:1fr 44px;align-items:center;gap:8px}
+.points b{font:600 13px var(--number);text-align:right;white-space:nowrap}.points i{font-style:normal;color:#657989;font-weight:400}
+.bar{height:6px;background:#e6ecef;border-radius:4px;overflow:hidden}.fill{height:100%;background:#168a7d;border-radius:4px}
+.missing{color:#9a510b;background:#fff4df;border-radius:5px;padding:2px 7px;font-size:12px}
+.caption{line-height:1.6;margin-top:9px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px;border-block:1px solid var(--line);padding:14px 0}
+.metrics span{font-size:13px;color:var(--muted);display:block}.metrics strong,.facts strong{display:block;font:600 24px/1.3 var(--number);letter-spacing:-.015em}
+.market{display:flex;flex-direction:column}.market .caption{margin-top:auto;padding-top:12px}.reading{color:var(--ink);font-weight:600;margin-top:15px}.interpret{font-size:14px}.tagline{font-weight:600;color:var(--teal);font-size:13px}
+.track{gap:10px;align-items:stretch}.tick{flex:1 1 0;border-radius:8px;background:var(--wash);padding:10px 12px;min-width:0}
+.tick time{font:500 13px var(--number);color:#45606a}.tick .light-name{font-size:13px;color:var(--signal);font-weight:600;white-space:nowrap}
+.tick strong{font:600 21px var(--number)}.tick p{margin-top:3px;font-size:12px;color:#415967}.tick .lamp{margin-right:6px;width:8px;height:8px}
+details{padding:0;overflow:hidden}summary{font-size:15px;font-weight:600;cursor:pointer;list-style:none;padding:16px 23px}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:right;color:var(--teal);font-size:16px}
+details[open]>summary:after{content:"−"}details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:6px 23px 18px}summary:hover{background:#f4f9f9}
+.rule-list{margin:10px 0;padding-left:18px;color:var(--secondary)}.rule-list li{margin:5px 0}.rule-list b{color:#203b4a}
+.part{margin:30px 0 0;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.part h2{font-size:22px}.part small{font:500 14px var(--number)}
+.facts{align-items:stretch;gap:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.facts>div{background:#edf5f4;border-radius:8px;padding:12px 15px}.facts strong{color:#126a61;margin-top:4px}
+.facts span{font-size:13px;color:#496b70}.verdict{margin:0;font-size:16px;color:#122d3f;font-weight:600}
+.scroll{overflow-x:auto;margin-top:14px;border-radius:8px;border:1px solid #e1e9ed}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;white-space:nowrap;font-size:14px}
+td,th{border-bottom:1px solid #e6edef;padding:9px 12px}th{background:#eef4f6;color:#47606d;font-size:13px;font-weight:600}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}td:first-child{background:#fff}
+tr:last-child td{border-bottom:0}.strong td{background:#e7f5f1;color:#075e54;font-weight:600}tr:hover td{background:#f0f7f8}
+.scroll+p{font-size:13px;color:var(--muted)}figure{margin:18px auto 6px;padding:15px 0 0;border-top:1px solid var(--line)}
+.plot{width:100%;display:block;touch-action:pan-y}.plot text{fill:#526b79;font:13px var(--number)}
+figcaption{font-weight:600;margin:0 0 9px}figcaption span{font-size:13px;margin-left:12px}figcaption span:before{content:"━ "}
+.key{color:#08675d}.base{color:#a65113}.half{color:#64758e}output{display:block;font:13px/1.6 var(--number);min-height:22px;color:#46606f}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-top:20px}
+@media(max-width:970px){main{padding:18px}.pair{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.allocation{padding:0 22px}.hero-main{grid-template-columns:30% 1fr}.gauge{padding:0 13px}.tick .row{flex-wrap:wrap;gap:1px 7px}}
+@media(max-width:740px){main{padding:14px}.hero-main{grid-template-columns:1fr;padding:0}.gauge{display:grid;grid-template-columns:155px 1fr;grid-template-rows:auto auto;gap:0 14px;justify-items:start;padding:14px 20px 10px;text-align:left}
+.meter{grid-column:1;grid-row:1/3;width:155px}.status{grid-column:2;grid-row:1;align-self:end}.why{grid-column:2;grid-row:2;align-self:start;margin-top:3px}
+.allocation{border-left:0;border-top:1px solid #ffffff21;padding:15px 18px}.intent{font-size:20px}.recovery{padding:12px 18px;gap:10px;font-size:13px}
+.mast{align-items:flex-start}.mark{width:36px;height:36px;border-radius:9px}.brand{gap:8px}h1{font-size:21px}.eyebrow{font-size:10px}
+nav{gap:15px;padding-block:12px}.meta time{font-size:14px}nav>span{display:none}
+section,.sheet{padding:18px}.track{gap:6px}.tick{padding:9px 6px}.tick .row{display:block}.tick strong{font-size:18px;display:block}.tick .light-name{display:block;font-size:12px}
+.tick p{display:none}.facts,.metrics{grid-template-columns:1fr 1fr}.facts>div{padding:10px}.facts strong,.metrics strong{font-size:21px}.metrics{gap:12px}
+summary{padding:14px 16px}details>div{padding:5px 15px 14px}.plot text{font-size:21px}.plot .index-1,.plot .index-3{display:none}.plot-wrap{overflow:hidden}.plot{overflow:visible}.plot text:not(.date-tick){font-size:17px}
+figcaption span{font-size:12px;margin-left:6px}figcaption{font-size:14px}.part h2{font-size:19px}.part{margin-top:20px}}
+@media(max-width:510px){body{font-size:14px}main{padding:12px}nav{font-size:13px;justify-content:space-between;gap:6px;flex-wrap:nowrap}nav a span{display:none}nav a:first-child span{display:inline}nav a{padding:3px 1px}.brand{gap:8px}h1{font-size:19px}.meta{font-size:11px;line-height:1.5}.meta time{display:block;margin-right:0;font-size:13px}
+.eyebrow{font-size:9px}.label{font-size:12px}.leg{grid-template-columns:minmax(100px,1fr) 21% 6% 20%;gap:3px}
+.leg .num{font-size:14px}.leg .dest{font-size:18px}.leg .code{display:block;margin:0;font-size:11px}.leg{font-size:13px;line-height:1.4}.order{font-size:13px}
+section,.sheet{padding:15px 13px}section,details,.sheet{margin-top:12px;border-radius:12px}.pair{gap:0}.measure{grid-template-columns:1.16fr 1fr 54px;gap:5px;font-size:12px}
+.measure .points{display:flex;flex-direction:column-reverse;gap:4px;align-items:end}.bar{width:48px;height:4px}.measure small,.measure .val small{font-size:11px}
+h2{font-size:16px}.section-head{gap:6px}.section-head small{font-size:12px}.tick .lamp{margin-right:4px}.tick{text-align:center}.tick time{font-size:12px}
+td,th{padding:8px 10px;font-size:12px}.status{font-size:16px}.mast .meta div{display:none}.caption{font-size:12px}
+.gauge{grid-template-columns:136px 1fr;padding:12px 16px;gap:0 16px}.meter{width:136px}.hero{border-radius:12px}
+.allocation{padding:13px 15px}.ruler{gap:6px}.recovery{display:block;padding:11px 15px}.recovery b{margin-right:8px}.part small{font-size:12px}}
+@media(max-width:354px){.mark{display:none}.leg{grid-template-columns:1fr 58px 16px 55px}.gauge{grid-template-columns:92px 1fr}.meter{width:92px}.tick .lamp{display:none}.measure .val{font-size:11px}nav{gap:5px}}
+@media print{body{background:white;font-size:12px}main{padding:0}.hero,.tick,.facts{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,output,footer a,summary:after{display:none}
+section,.sheet,details{padding:9px 0;border:none}.pair{display:block}.scroll,.plot-wrap{overflow:visible;border:none}.plot{min-width:0}.plot text{font-size:14px}
+td,th{font-size:9px;padding:5px 3px}tr,figure,.hero,.tick,.measure{break-inside:avoid}h2,summary{break-after:avoid}
+details>div,details::details-content{display:block!important;content-visibility:visible!important}summary{padding:10px 0}a{color:inherit}}
+</style></head><body>
+    <main id="top"><div class="mast"><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32">
+    <path d="M3 17h6l4-11 6 20 4-13 3 4h3" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div class="eyebrow">QUANTSKILLS　 /　A 股风格防御</div><h1>小微盘踩踏预警灯</h1></div></div>
+    <div class="meta"><time>2024-01-10</time>收盘<div>盘后风险灯</div></div></div>
+    <nav aria-label="报告目录"><a href="#today">开盘<span>计划</span></a><a href="#signals">指标<span>明细</span></a><a href="#rules"><span>交易</span>条件</a><span>研究用途 · 不自动下单</span></nav><header class="hero" id="today" style="--light:#ff9289">
+    <div class="hero-main"><div class="gauge"><div class="status"><i class="lamp"></i>红灯</div><svg class="meter" viewBox="0 0 226 123" role="img" aria-label="风险温度 60 分，满分 100 分"><path d="M23.00 108.00 A90 90 0 0 1 70.51 28.66" stroke="#5ad3af" stroke-width="10" fill="none"/><path d="M73.79 26.99 A90 90 0 0 1 139.06 21.85" stroke="#f5c760" stroke-width="10" fill="none"/><path d="M142.55 22.99 A90 90 0 0 1 203.00 108.00" stroke="#f9867e" stroke-width="10" fill="none"/><circle cx="140.81" cy="22.40" r="8" fill="white" stroke="#102c3e" stroke-width="3"/><text x="113" y="85" text-anchor="middle">60</text><text class="unit" x="113" y="106" text-anchor="middle">风险温度 / 100</text></svg>
+    <div class="why">温度达到 60 分</div></div>
+    <div class="allocation"><div class="ruler label"><span><time>2024-01-11</time>　开盘计划</span><span>模型账户</span></div>
+    <div class="intent">切换至沪深 300 ETF</div><div class="leg head"><span>交易标的</span><span>当前仓位</span><span></span><span>目标档位</span></div><div class="leg"><span>中证 2000 ETF<span class="code">563300.SH</span></span><span class="num">50.05%</span><span class="arrow">→</span><span class="dest">0%</span></div><div class="leg"><span>沪深 300 ETF<span class="code">510300.SH</span></span><span class="num">49.95%</span><span class="arrow">→</span><span class="dest">100%</span></div>
+    <div class="order">减持 563300.SH，转入 510300.SH，约占策略资金 50.05%。</div></div></div>
+    <div class="recovery"><b>恢复条件</b><span>须连续 2 个有效日不再触发红黄才回到各半，随后按黄灯规则恢复。</span></div></header><div class="pair"><section id="signals"><div class="section-head"><h2>风险温度分解</h2><small>可用权重 90 / 100</small></div><div class="measure"><div>20 日回撤<small>2024-01-10</small></div>
+        <div class="val">6.89%<small></small></div>
+        <div class="points"><div class="bar"><div class="fill" style="width:100.00%"></div></div>
+        <b>25<i> / 25</i></b></div></div><div class="measure"><div>5 日大小盘收益差<small>2024-01-10</small></div>
+        <div class="val">-1.80 个百分点<small></small></div>
+        <div class="points"><div class="bar"><div class="fill" style="width:60.00%"></div></div>
+        <b>15<i> / 25</i></b></div></div><div class="measure"><div>成交额集中度抬升<small>2024-01-10</small></div>
+        <div class="val">-0.01 个百分点<small></small></div>
+        <div class="points"><div class="bar"><div class="fill" style="width:0.00%"></div></div>
+        <b>0<i> / 15</i></b></div></div><div class="measure"><div>SIZE 三日收益<small>2024-01-09</small></div>
+        <div class="val">+0.46%<small>分位 90.00%</small></div>
+        <div class="points"><div class="bar"><div class="fill" style="width:100.00%"></div></div>
+        <b>15<i> / 15</i></b></div></div><div class="measure"><div>融资余额五日变化<small>2024-01-09</small></div>
+        <div class="val">-0.73%<small></small></div>
+        <div class="points"><div class="bar"><div class="fill" style="width:50.00%"></div></div>
+        <b>5<i> / 10</i></b></div></div><div class="measure"><div>相对市净率<small>2024-01-09</small></div>
+        <div class="val">1.746<small>分位 —</small></div>
+        <div class="points"><div class="bar"><div class="fill" style="width:0.00%"></div></div>
+        <b>0<i> / 10</i></b></div></div><p class="caption"><span class="missing">缺项　估值分位</span>　缺失项不补分。</p></section><section class="market"><div class="section-head"><h2>市场与微盘压力</h2><small>微盘样本 395 / 400 只</small></div><div class="metrics"><div><span>中证 2000 · 近 5 日</span><strong>-4.80%</strong></div><div><span>沪深 300 · 近 5 日</span><strong>-2.99%</strong></div><div><span>微盘均值 · 当日</span><strong>-0.97%</strong></div><div><span>跌幅 ≥ 5% 的样本占比</span><strong>0.76%</strong></div></div><p class="reading">两只指数近五日均下跌。换向大盘后仍有市场下行风险。</p><p class="interpret">微盘均跌未达到 5% 的单日压力线，红灯提示风格风险。</p><p class="interpret">成交额集中度未高于此前 20 日均值，尚未确认资金向头部集中。</p><p class="caption">微盘样本为上个交易日市值最小的 400 只沪深 A 股。该对照不参与计分。</p></section></div><section><div class="section-head"><h2>近期灯号</h2><small>收盘读数 · 下一次开盘生效</small></div><div class="track"><div class="tick" title="低于 25 分且无触发 2/3 日" style="--wash:#fff3d6;--signal:#875400">
+        <div class="row"><time>01/04</time><span class="light-name"><i class="lamp"></i>黄灯</span></div>
+        <div class="row"><strong>0</strong><p>小盘 50%</p></div></div><div class="tick" title="低于 25 分且无触发 3/3 日，转绿" style="--wash:#e9f6f0;--signal:#086653">
+        <div class="row"><time>01/05</time><span class="light-name"><i class="lamp"></i>绿灯</span></div>
+        <div class="row"><strong>15</strong><p>小盘 100%</p></div></div><div class="tick" title="温度达到 35 分" style="--wash:#fff3d6;--signal:#875400">
+        <div class="row"><time>01/08</time><span class="light-name"><i class="lamp"></i>黄灯</span></div>
+        <div class="row"><strong>38</strong><p>小盘 50%</p></div></div><div class="tick" title="回撤达 5% 且跑输大盘" style="--wash:#fff3d6;--signal:#875400">
+        <div class="row"><time>01/09</time><span class="light-name"><i class="lamp"></i>黄灯</span></div>
+        <div class="row"><strong>33</strong><p>小盘 50%</p></div></div><div class="tick" title="温度达到 60 分" style="--wash:#fcedea;--signal:#ad302c">
+        <div class="row"><time>01/10</time><span class="light-name"><i class="lamp"></i>红灯</span></div>
+        <div class="row"><strong>60</strong><p>小盘 0%</p></div></div></div></section><details id="rules" open><summary>交易条件、恢复规则与数据覆盖</summary><div><p>执行前核对可卖份额、停牌、盘口和限价。先卖后买，按净款和整手约束下调买量。卖腿跌停、买腿涨停或任一腿无成交条件，暂停本次切换，下一交易日按最新有效信号复核。</p><p>若持有个股，请先逐只核对跌停、停牌和可卖数量。切至沪深 300 后仍是股票仓位。</p><p>沪深 A 股中有成交的 5,094 只里，前 255 只占总成交额 36.74%。上个交易日融资统计涉及 3,323 只。缺项为估值分位。未覆盖的指标不补分，0 分不代表零风险。</p><p>达到 60 分转红，达到 35 分转黄。回撤至少 8% 且五日落后至少 2 个百分点，或当日跌至少 5% 且落后至少 2 个百分点，直接转红。回撤至少 5% 且五日落后也触发黄灯。红灯解除需连续两日无触发，黄灯恢复需再连续三日无触发且低于 25 分。两融或 SIZE 缺失时暂停恢复。</p><div class="scroll" tabindex="0" role="region" aria-label="交易日对照表"><table><thead><tr><th scope="col">交易日</th><th scope="col">风险灯</th><th scope="col">分数</th><th scope="col">小盘目标</th><th scope="col">原因</th></tr></thead><tbody><tr><td>2024-01-04</td><td>黄</td><td>0</td><td>50.00%</td><td>低于 25 分且无触发 2/3 日</td></tr><tr><td>2024-01-05</td><td>绿</td><td>15</td><td>100.00%</td><td>低于 25 分且无触发 3/3 日，转绿</td></tr><tr><td>2024-01-08</td><td>黄</td><td>38</td><td>50.00%</td><td>温度达到 35 分</td></tr><tr><td>2024-01-09</td><td>黄</td><td>33</td><td>50.00%</td><td>回撤达 5% 且跑输大盘</td></tr><tr><td>2024-01-10</td><td>红</td><td>60</td><td>0.00%</td><td>温度达到 60 分</td></tr></tbody></table></div></div></details><details><summary>数据口径与使用限制</summary><div><p>数据来自 PandaData 国内接口。T 日收盘信号最早在下一交易日开盘执行，融资、SIZE 和中证 1000 相对沪深 300 的 PB 只读至 T−1。历史快照可能有修订。若指定旧日期，以上仅为当时可见窗口的历史回放。</p><p>策略切换大小盘风格，仍承担股票市场风险。ETF 与最小市值个股的流动性、涨跌幅和净值不同。开盘估值允许非整手份额，未模拟排队、冲击容量与最低佣金。年初冲击由任务预先指定，历史时间留出不能替代未来独立跟踪。仅供研究，不自动下单。</p></div></details><footer><span>PandaData CN　·　TS20261207D2D556　·　v1.1.1　·　仅供研究，不自动下单</span><a href="#top">返回顶部 ↑</a></footer></main><script>
+function revealSection(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target&&target.tagName==="DETAILS")target.open=true;
+}
+window.addEventListener("hashchange",revealSection);
+revealSection();
+for(const f of document.querySelectorAll("figure[data-values]")){
+ const a=JSON.parse(f.dataset.values),s=f.querySelector("svg"),c=s.querySelector(".cursor"),o=f.querySelector("output");
+ s.addEventListener("pointermove",e=>{
+ const p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const x=p.matrixTransform(s.getScreenCTM().inverse()).x;
+ const i=Math.max(0,Math.min(a.length-1,Math.round((x-58)*(a.length-1)/890)));
+ c.setAttribute("visibility","visible");c.setAttribute("transform","translate("+(58+890*i/(a.length-1))+" 0)");
+ o.textContent=a[i][0]+"　切换 "+a[i][1].toFixed(4)+"　持有 "+a[i][2].toFixed(4)+"　各半 "+a[i][3].toFixed(4);
+ });
+ s.addEventListener("pointerleave",()=>c.setAttribute("visibility","hidden"));
+}
+</script></body></html>

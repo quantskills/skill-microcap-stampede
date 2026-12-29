@@ -1,8 +1,28 @@
 # 小微盘踩踏预警灯与大小盘防御切仓交易助手
 
-[English](README.en.md) · QuantSkills 社区草稿 · 任务 TS20261207D2D556 · 仅供研究，不构成投资建议，不自动交易。
+[English](README.en.md) · [盘后示例](examples/daily/report.md) · [历史检验](examples/sample_out/report.md) · [复现证据](EVIDENCE_INDEX.md) · [工作台实测版本](https://github.com/quantskills/skill-microcap-stampede/tree/v1.1.1)
 
-这个 Skill 回答两个问题。今天收盘后，下一次开盘应该保留多少小盘暴露？遇到 2024 年初那次冲击，这套切换扣掉费用后少亏了多少，又有多少次卖早了？
+量枢院任务 `TS20261207D2D556` · QuantSkills 社区项目 · 仅供研究，不构成投资建议，不自动交易。
+
+每天收盘后，查看这一轮下跌是否已扩散到微盘股、下一交易日开盘要调整多少小盘仓位，以及何时可以恢复。报告把模型仓位、目标比例、触发原因和恢复条件放在同一页。下图为截至 2026 年 12 月 28 日的历史示例。
+
+![历史盘后卡片，风险温度、ETF 当前与目标仓位、六项读数和微盘压力](examples/screens/report-1420.png)
+
+## 压力期少亏多少，反弹时错过多少
+
+把数据截到 [2024 年 1 月 10 日](examples/shock/report.md)，收盘得到红灯。回测组合次日开盘将小盘仓位从约一半降至零。下表比较固定规则与一直持有中证 2000 ETF 的结果，换仓按次日开盘、买卖各 0.1% 计费。
+
+| 历史窗口 | 持有小盘 | 按灯切换 | 收益差 | 最大回撤幅度，持有 → 切换 |
+|---|---:|---:|---:|---:|
+| 2024-01-02 至 02-08，连续下跌 | −22.55% | −2.23% | +20.32 个百分点 | 30.17% → 7.29% |
+| 2024-02-19 至 03-15，节后反弹 | +18.01% | +9.67% | −8.34 个百分点 | 6.83% → 4.03% |
+| 2024-01-02 至 2026-12-28，724 个交易日 | +11.97% | +11.11% | −0.86 个百分点 | 35.28% → 30.53% |
+
+按前一交易日市值最小的 400 只沪深 A 股单独观察，8 轮平均跌幅达到 5% 的冲击中，组合有 6 轮在首跌前已减仓。按另一项指标检查新红灯的后续表现，18 次完整十日窗口中有 11 次误报。全段换仓 87 天，单边累计换手 45.27 倍。期初大小盘各半、随后一直持有的组合收益为 16.79%，最大回撤幅度为 28.32%。**历史检验支持用灯号复核风险敞口，未能证明长期按灯切换优于静态持有。**
+
+[分窗口对照](examples/sample_out/windows.csv) · [净值序列](examples/sample_out/nav.csv) · [十日误报](examples/sample_out/red_windows.csv) · [历史检验截图](examples/screens/history.png) · [手机端预览](examples/screens/report-390.png)
+
+## 盘后怎样读灯
 
 | 收盘状态 | 中证 2000 ETF 563300.SH | 沪深 300 ETF 510300.SH | 动作 |
 |---|---:|---:|---|
@@ -15,7 +35,7 @@
 
 ## 在 QuantStudio 打开
 
-1. 解压后保留整个 `skill-microcap-stampede` 文件夹。使用 [QuantStudio](https://github.com/quantskills/QuantStudio) 的工作区，在 `quantskills-drafts/skill/skill-microcap-stampede/` 放入完整源码。在「技能 → AI 创建技能」让创作助手将这个已有草稿按原样保存为**本地技能**。在预览中确认带有 scripts 和 references。仅粘贴声明会漏掉执行脚本。无需推送远端。
+1. 下载[工作台实测源码 v1.1.1](https://github.com/quantskills/skill-microcap-stampede/archive/refs/tags/v1.1.1.zip)，将解压出的目录改名为 `skill-microcap-stampede`，放到 [QuantStudio](https://github.com/quantskills/QuantStudio) 工作区的 `quantskills-drafts/skill/` 下。确认 `SKILL.md` 位于该目录第一层。在「技能 → AI 创建技能」让创作助手将已有草稿按原样保存为**本地技能**。在预览中确认带有 scripts 和 references。公开主分支额外提供评审材料，实测标签保留了工作台加载的 24 个原文件。
 2. 在工作台会话的可写工作区内创建专用环境，例如 `python3.12 -m venv .panda-env`，再用该环境的 Python 执行 `-m pip install -r 技能目录/requirements.txt`。表单里的解释器填该环境的绝对路径。实测 SDK 1.0.7 登录时会写临时授权缓存，工作区外的只读环境可能触发 PermissionError。认证优先使用 `PANDA_USERNAME`、`PANDA_PASSWORD`，也支持只读 `~/.pandadata/pandadata.env` 的 DEFAULT_USERNAME 和 DEFAULT_PASSWORD。若工作台过滤密码变量，可将 `PANDA_CREDENTIAL_FILE` 指向本机已有文件。禁止把凭据交给聊天、放入技能包或填写到表单。
 3. 从「我的创建」打开技能，在会话能力参数里选择「盘后风险灯」或「盘后风险灯 + 冻结历史检验」。指定解释器和可写工作区的缓存、结果目录。「应用并运行」后检查本次输出的 `report.html` 和 `report.md`。若结果目录已有文件，本次自动创建新子目录，终端最后一行给出路径。
 4. 固定验收日选 **2026-12-28**。日常日期留空，按北京时间 18 点后最近已收盘交易日执行。盘中、周末与节假日注意报告的数据日。第一次加载约三年多日级数据，时间和额度取决于账户。后续复用已完成批次，刷新最新区间。遇到限额保留缓存，恢复后重跑。
@@ -70,4 +90,4 @@ python3 -B scripts/check.py --snapshot "$SNAPSHOT" --out audit
 
 2023-08-14 至 12-29 预热，留出期为 2024-01-02 至 2026-12-28。使用历史数据进行时间留出，题面已指定 2024 年初事件。禁止解释为真实持仓前推实绩。基线始终持有小盘 ETF，按次日开盘成交、买卖各 10 bp，与各半静态组合、晚一天执行、30 bp 和删除分项对照。误报按首次可执行开盘后十日内小盘最低收盘未跌满 6% 定义。完整回合另从实际调出到恢复开盘配对。市场普跌、流动性消失、基金折溢价及微盘个股连续跌停可能导致严重偏差。
 
-社区草稿沿用同系列项目的 GPL-3.0-only 声明，见 [LICENSE](LICENSE)。本地保存与健康检查不表示平台审核或认证。
+项目使用 [GPL-3.0-only](LICENSE)。本机工作台运行和格式检查不代表平台审核或认证。公开仓库只提供源码、研究说明、脱敏回执与处理后的示例结果，不分发授权行情快照。

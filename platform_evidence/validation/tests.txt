@@ -1,0 +1,33 @@
+test_exact_half_and_drift (test_ledger.TestLedger.test_exact_half_and_drift) ... ok
+test_fees_fully_funded_and_captured_at_both_ends (test_ledger.TestLedger.test_fees_fully_funded_and_captured_at_both_ends) ... ok
+test_left_censoring (test_ledger.TestLedger.test_left_censoring) ... ok
+test_new_target_replaces_blocked_signal (test_ledger.TestLedger.test_new_target_replaces_blocked_signal) ... ok
+test_nonoverlap_right_censoring_and_exact_threshold (test_ledger.TestLedger.test_nonoverlap_right_censoring_and_exact_threshold) ... ok
+test_one_leg_blocked_holds_both_and_retries (test_ledger.TestLedger.test_one_leg_blocked_holds_both_and_retries) ... ok
+test_overnight_belongs_to_old_position (test_ledger.TestLedger.test_overnight_belongs_to_old_position) ... ok
+test_prefix_and_empty_tables (test_ledger.TestLedger.test_prefix_and_empty_tables) ... ok
+test_reject_invalid_signals_and_quotes (test_ledger.TestLedger.test_reject_invalid_signals_and_quotes) ... ok
+test_static_controls_and_adjustment (test_ledger.TestLedger.test_static_controls_and_adjustment) ... ok
+test_coverage_and_shrinkage (test_lights.TestRisk.test_coverage_and_shrinkage) ... ok
+test_invalid_last_trading_date (test_lights.TestRisk.test_invalid_last_trading_date) ... ok
+test_manual_allocation_and_empty_events (test_lights.TestRisk.test_manual_allocation_and_empty_events) ... ok
+test_manual_increase_blocked_when_factor_is_missing (test_lights.TestRisk.test_manual_increase_blocked_when_factor_is_missing) ... ok
+test_no_forward_information (test_lights.TestRisk.test_no_forward_information) ... ok
+test_price_gate_and_tier_boundary (test_lights.TestRisk.test_price_gate_and_tier_boundary) ... ok
+test_rank_is_trailing (test_lights.TestRisk.test_rank_is_trailing) ... ok
+test_real_amount_and_universe (test_lights.TestRisk.test_real_amount_and_universe) ... ok
+test_red_recovery_and_missing (test_lights.TestRisk.test_red_recovery_and_missing) ... ok
+test_size_column_and_snapshot_tamper (test_lights.TestRisk.test_size_column_and_snapshot_tamper) ... ok
+test_timeout_retries_once_without_reusing_old_results (test_review.Retry.test_timeout_retries_once_without_reusing_old_results) ... ok
+test_daily_cohort_uses_two_days (test_review.Review.test_daily_cohort_uses_two_days) ... ok
+test_does_not_change_original_light_or_book (test_review.Review.test_does_not_change_original_light_or_book) ... ok
+test_future_rows_separate (test_review.Review.test_future_rows_separate) ... ok
+test_micro_lag_and_missing (test_review.Review.test_micro_lag_and_missing) ... ok
+test_no_data_in_very_short_verification (test_review.Review.test_no_data_in_very_short_verification) ... ok
+test_raw_limit_requires_volume (test_review.Review.test_raw_limit_requires_volume) ... ok
+test_shadow_transition_and_missing (test_review.Review.test_shadow_transition_and_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.514s
+
+OK
