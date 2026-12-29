@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.env
+.env*
+stampede_cache/
+stampede_out/
+audit/
+user.json
+.panda-env/

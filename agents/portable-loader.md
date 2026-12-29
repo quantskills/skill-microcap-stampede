@@ -1,0 +1,1 @@
+Use the repository root [SKILL.md](../SKILL.md) as the entry point. Resolve Python scripts relative to the installed Skill. Keep the data cache and result folders in the current workspace. Do not place credentials in the prompt or place orders.

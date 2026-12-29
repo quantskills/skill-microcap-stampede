@@ -1,0 +1,4 @@
+interface:
+  display_name: "小微盘踩踏预警灯"
+  short_description: "查看收盘风险、大小盘目标仓位和恢复条件，复核历史冲击期的减损与踏空"
+  default_prompt: "请用 $skill-microcap-stampede 生成最近已收盘交易日的风险灯和下一交易日计划。"
